@@ -2,7 +2,8 @@
 
 > A portable Agent Skill for safe, evidence-based diagnosis of REST API failures.
 
-**Status:** Core Skill, references, examples, and evaluation scenarios drafted; official validation passed; client testing remains.  
+**Status:** Core Skill, references, examples, and evaluation scenarios drafted; official validation passed; an initial standalone client check is complete; MCP-assisted testing remains.
+
 **Part of:** AI Developer Toolkit
 
 API Debugging Skill gives an AI coding agent a repeatable way to understand an API issue, classify the failure, gather evidence, reproduce it safely when authorized, assess possible causes, recommend a correction, and explain how to verify it.
@@ -95,6 +96,10 @@ Use existing logs only; do not send requests to production.
 
 When connected, the agent must inspect the tools and schemas actually exposed by the client. It may use appropriate request, health-check, validation, comparison, or curl-generation capabilities while respecting configured origins, method restrictions, timeouts, and response limits. Tool names and arguments are not assumed. Generating a curl command does not mean it was executed.
 
+The MCP server provides optional capabilities; the Skill does not include or require that server. The OpenCode profile used for the standalone Skill check had no MCP servers configured, so the MCP-assisted workflow was not exercised in that session.
+
+The project owner reports an isolated check of API Inspector MCP `0.1.0` over stdio against a local mock API. The report says its exposed tools, response checks, curl redaction, and method allowlist were exercised without external API calls. This checks the MCP package itself; it does not verify the Skill selecting and using those tools end to end.
+
 See the [API Inspector MCP project](https://github.com/Smit-Bharshankar/api-inspector-mcp) for its setup and safeguards. Neither project is required for the other’s basic use.
 
 ## Safety boundaries
@@ -108,9 +113,9 @@ See the [API Inspector MCP project](https://github.com/Smit-Bharshankar/api-insp
 
 ## Evaluation and validation status
 
-Sixteen expected-behavior scenarios and a five-dimension scoring rubric are documented in [`evals/`](./evals/README.md). They have not been run or scored in a client.
+The expected-behavior scenarios and scoring rubric in [`evals/`](./evals/README.md) define planned coverage; they do not imply that the full suite has passed. Qualitative notes on the initial standalone OpenCode check and the separate owner-reported API Inspector MCP package check are in [`evals/results.md`](./evals/results.md). The end-to-end Skill-plus-MCP workflow and broader scenario evaluation remain unverified. No aggregate quality metric is claimed.
 
-Manual repository checks confirmed the Skill metadata shape, name, description length, line count, and local Markdown links. The project owner ran `npx -y skills-ref validate .` on 2026-12-30; it reported `Valid skill: .`. The validator version was not included in the output. Agent-client testing remains pending.
+Manual repository checks confirmed the Skill metadata shape, name, description length, line count, and local Markdown links. The project owner ran `npx -y skills-ref validate .` on 2026-12-30; it reported `Valid skill: .`. The validator version was not included in the output.
 
 ## Client testing
 
@@ -118,7 +123,7 @@ Manual repository checks confirmed the Skill metadata shape, name, description l
 |---|---|
 | Codex CLI or IDE extension | Not tested |
 | Claude Code | Not tested |
-| OpenCode | Not tested |
+| OpenCode | Standalone Skill check performed (v2.4.1); end-to-end MCP-assisted Skill path not tested |
 | Other Agent Skills-compatible clients | Not tested |
 
 Client names are not claims of support. Update this table only after installing and exercising the Skill in that client.
@@ -129,6 +134,7 @@ Client names are not claims of support. Update this table only after installing 
 - [`references/`](./references/debugging-workflow.md) — workflow, status guide, safety guidance, and report templates.
 - [`examples/`](./examples/400-validation-error.md) — seven illustrative scenarios; no live API calls were made.
 - [`evals/`](./evals/README.md) — evaluation scenarios and scoring rubric.
+- [`evals/results.md`](./evals/results.md) — qualitative notes on reported checks; no aggregate scores.
 - [`PRODUCT.md`](./PRODUCT.md) — authoritative product specification.
 - [`BUILD_PLAN.md`](./BUILD_PLAN.md) — implementation milestones and acceptance criteria.
 - [`REPO_STRUCTURE.md`](./REPO_STRUCTURE.md) — repository layout and GitHub planning notes.
