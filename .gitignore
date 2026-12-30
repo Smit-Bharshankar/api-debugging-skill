@@ -1,0 +1,27 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+~$*
+
+# Local environments and dependencies
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+
+# Logs
+*.log
